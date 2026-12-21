@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>classicardZürich</title>
+<meta name="claude:search" content="Concept website, in English and German, for an under-30 culture card in Zurich: opera, ballet, concerts, theatre and musicals at a flat youth price in Swiss francs. Switch language, browse a sample programme by week, month or season, filter by kind of show, compare public and under-30 prices and try a demo booking. Light lake-blue design with a dusk skyline of the old town over the lake, and a phone mock-up of the dark Tonight app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6fafb,#0c2733);--soft:light-dark(#e6f1f4,#0f3140);--card:light-dark(#fff,#123a4b);--ink:light-dark(#0e2a36,#eaf6f8);--mute:light-dark(#4d6b77,#a9c7cf);--line:light-dark(#cfe1e7,#2a5466);
+--hdr:light-dark(#ffffffe6,#0a202ae6);--acc:light-dark(#e2553b,#ff7a5c);--accInk:light-dark(#fff,#1a0d08);--acc2:light-dark(#c4432b,#ff9a80);
+--heroBg:light-dark(#dcedf2,#0a202a);--heroMute:light-dark(#3f5f6b,#a9c7cf);
+--head:"Instrument Serif",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(42px,6vw,68px)}h2{font-size:clamp(34px,4.4vw,50px)}h3{font-size:24px;line-height:1.15}
+h1 em,h2 em{color:var(--acc2)}
+p{margin:0}a{color:inherit;text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.sec-h{margin-bottom:28px}.sec-h p{color:var(--mute);max-width:42em;margin-top:12px;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--acc);color:var(--accInk);font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn:disabled{opacity:.5;cursor:default}
+.fine{font-size:14px;color:var(--mute)}
+.note{background:var(--ink);color:var(--bg);font-size:14px;padding:8px 0}
+
+header{position:sticky;top:0;z-index:30;background:var(--hdr);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.logo{font-family:var(--head);font-size:28px;text-decoration:none;white-space:nowrap;line-height:1}
+.logo span{font-style:italic;color:var(--acc2)}
+nav{display:flex;gap:2px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:600;font-size:15px;border-radius:999px}
+nav a:hover{background:var(--soft)}
+.lang{flex:none;display:flex;padding:3px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.lang button{min-width:44px;min-height:38px;padding:0 10px;border:0;border-radius:999px;background:none;font-weight:700;font-size:14px;cursor:pointer;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:820px){header .wrap{flex-wrap:wrap;gap:0 10px;padding-top:8px}nav{order:3;width:100%;margin-inline-start:0}.lang{margin-inline-start:auto}nav a{padding:0 9px;font-size:14px}html{scroll-padding-top:120px}}
+
+.hero{background:var(--heroBg);padding:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding-top:52px;padding-bottom:52px}
+.hero .lead{font-size:18px;color:var(--heroMute);max-width:32em;margin:18px 0 24px}
+.hp{margin:0 0 26px;max-width:540px;border-radius:18px;background:var(--card);box-shadow:0 10px 30px #0e2a3614,inset 0 0 0 1px var(--line);padding:6px 18px 12px}
+.hp table{width:100%;border-collapse:collapse}
+.hp th,.hp td{padding-block:10px;padding-inline:0 10px;text-align:start;border-bottom:1px solid var(--line)}
+.hp thead th{font-size:13px;font-weight:600;color:var(--mute)}
+.hp thead th.u{color:var(--acc2)}
+.hp tbody th{font-weight:600}
+.hp td{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hp .u{text-align:end;padding-inline-end:0}
+.hp td.u{font-family:var(--head);font-size:34px;line-height:1;color:var(--acc2)}
+.hp tbody tr:last-child>*{border-bottom:0}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.art{position:relative;min-height:480px;border-radius:24px;overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{min-height:320px}}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.pc .k{font-weight:700}
+.pc .big{font-family:var(--head);font-size:56px;line-height:1;margin:14px 0 6px;color:var(--acc2)}
+.pc .was{color:var(--mute);font-size:15px}
+.pc .save{display:inline-block;margin-top:12px;font-weight:700;font-size:14px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc2)}
+.member{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:20px 22px;border-radius:18px;background:var(--soft)}
+.member b{font-family:var(--head);font-weight:400;font-size:34px;color:var(--acc2)}
+
+.soft{background:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;align-items:center}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters input,.filters select{min-height:44px;font-size:16px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card)}
+.filters input{flex:1 1 200px}
+.day{margin-top:22px;background:var(--card);border-radius:18px;padding:6px 18px 4px;border:1px solid var(--line)}
+.day h3{font-size:24px;padding:12px 0 8px;border-bottom:1px solid var(--line)}
+.day h3 small{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--acc2);margin-inline-start:8px}
+.row{display:grid;grid-template-columns:60px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .tm{font-weight:700;font-variant-numeric:tabular-nums}
+.row .ti{font-weight:700}
+.row .sub{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--soft);margin-right:6px}
+.pr{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pr s{color:var(--mute);font-size:14px;display:block}
+.pr b{font-family:var(--head);font-weight:400;font-size:28px;color:var(--acc2);line-height:1}
+@media(max-width:640px){.row{grid-template-columns:50px minmax(0,1fr) auto}.row .btn{grid-column:2/-1;justify-self:start}}
+.more{margin-top:20px}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.steps .n{font-family:var(--head);font-size:64px;line-height:1;color:var(--acc2)}
+.steps h3{margin:8px 0 6px}.steps p{color:var(--mute)}
+.ven{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 28px}
+.ven div{padding:14px 0;border-bottom:1px solid var(--line)}
+.ven b{display:block}.ven span{color:var(--mute);font-size:14px}
+
+.teaser{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}
+@media(max-width:760px){.teaser{grid-template-columns:minmax(0,1fr);justify-items:center}}
+.store{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.store span{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px}
+.feat{margin-top:18px;display:grid;gap:8px;padding:0;list-style:none}
+.feat li{padding-inline-start:22px;position:relative}.feat li::before{content:"";position:absolute;inset-inline-start:0;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+footer{background:var(--ink);color:var(--bg);padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer p{opacity:.8;font-size:14px;max-width:46em}
+footer .logo span{color:#ff9a80}
+
+dialog{border:0;border-radius:20px;padding:0;max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0006}
+dialog::backdrop{background:#0e2a3699}
+.dlg{padding:24px}.dlg h3{margin-bottom:6px}
+.dlg label{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-size:15px}
+.dlg input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--acc)}
+.dlg .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.tix{margin-top:14px;padding:16px;border:2px dashed var(--line);border-radius:16px;display:flex;gap:16px;align-items:center}
+.qr{width:84px;height:84px;flex:none;display:grid;grid-template-columns:repeat(9,1fr);background:#fff;padding:5px}
+.qr i{background:#111}.qr i.o{background:#fff}
+
+/* phone mock-up of the Tonight app */
+.ph{width:300px;height:620px;border-radius:46px;background:#050505;padding:11px;box-shadow:0 30px 60px #0e2a3640,0 0 0 2px #0002;position:relative}
+.isl{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:88px;height:25px;border-radius:20px;background:#050505;z-index:3}
+.sc{height:100%;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;background:#121014;color:#fff;font-size:15px}
+.sb{display:flex;justify-content:space-between;padding:12px 24px 4px;font-size:13px;font-weight:600}
+.pt{padding:14px 18px 6px}.pt small{display:block;font-size:13px;opacity:.7;font-weight:600}.pt b{display:block;font-size:24px;line-height:1.1}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:8px 18px 4px;scrollbar-width:none}
+.dc{flex:none;width:236px;scroll-snap-align:center;border-radius:24px;padding:18px;min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+.dc .k{font-size:12px;font-weight:700;background:#0004;padding:3px 9px;border-radius:999px;align-self:flex-start}
+.dc h4{font-family:var(--head);font-weight:400;font-size:32px;line-height:1;margin:10px 0 6px}
+.dc .v{font-size:13px;opacity:.9}
+.dc .p{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.dc .p b{font-size:36px;line-height:1;font-weight:800}
+.dc .p s{display:block;font-size:12px;opacity:.8}
+.dc button{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:#fff;color:#111;font-weight:700;cursor:pointer}
+.later{padding:8px 18px;flex:1;overflow:hidden}
+.later div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff1a;font-size:14px}
+.later b{color:#ff9a80}
+.tabs{display:flex;justify-content:space-around;padding:8px 8px 18px;border-top:1px solid #ffffff1a;font-size:12px;font-weight:600}
+.tabs span{opacity:.55}.tabs span:first-child{opacity:1;color:#ff7a5c}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="note"><div class="wrap" data-t="note">Concept prototype with a sample programme. No venue has signed up yet.</div></div>
+<header><div class="wrap">
+<a class="logo" href="#top">classicard<span>Zürich</span></a>
+<nav aria-label="Main"><a href="#prices" data-t="navPrices">Prices</a><a href="#whatson" data-t="navOn">What's on</a><a href="#how" data-t="navHow">How it works</a><a href="#venues" data-t="navVen">Venues</a><a href="#app" data-t="navApp">App</a></nav>
+<div class="lang" role="group" aria-label="Language"><button id="l-en" lang="en" aria-pressed="true">EN</button><button id="l-de" lang="de" aria-pressed="false">DE</button></div>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+<div>
+<h1 data-t="h1">Zurich's stages for under-30s. <em>One card, flat prices.</em></h1>
+<p class="lead" data-t="lead">Opera, ballet, the Tonhalle, the Schauspielhaus and more. Show your card and pay one low price for good seats, booked up to the last minute.</p>
+<div class="hp"><table>
+<thead><tr><th data-t="thKind">Kind of show</th><th data-t="thPub">Public price</th><th class="u" data-t="thU">Under 30</th></tr></thead>
+<tbody id="hp"></tbody></table></div>
+<div class="cta"><a class="btn" href="#whatson" data-t="ctaOn">See what's on</a><a class="btn ghost" href="#prices" data-t="ctaCard">Get the card · CHF 25</a></div>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 520 480" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ea"/><stop offset=".7" stop-color="#f4e1d6"/><stop offset="1" stop-color="#fbd3c2"/></linearGradient>
+<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ccbd8"/><stop offset="1" stop-color="#5f9fb3"/></linearGradient>
+</defs>
+<rect width="520" height="300" fill="url(#sky)"/>
+<circle cx="410" cy="120" r="34" fill="#ffb59c" opacity=".8"/>
+<path d="M0 214 L60 168 L110 196 L180 128 L245 186 L315 140 L385 192 L450 150 L520 190 V300 H0Z" fill="#a7c9d4"/>
+<path d="M150 158 L180 128 L210 156 L193 150Z M290 160 L315 140 L340 158 L322 154Z M425 168 L450 150 L470 166Z" fill="#fff"/>
+<path d="M0 240 L90 214 L170 236 L270 210 L360 236 L450 216 L520 232 V300 H0Z" fill="#7fb0bf"/>
+<g fill="#2f5a6b">
+<rect x="0" y="252" width="520" height="48"/>
+<rect x="58" y="196" width="30" height="104"/><path d="M58 196 L73 146 L88 196Z"/>
+<rect x="198" y="172" width="26" height="128"/><rect x="234" y="172" width="26" height="128"/><path d="M198 172 L211 124 L224 172Z M234 172 L247 124 L260 172Z"/><rect x="192" y="238" width="74" height="62"/>
+<rect x="330" y="186" width="22" height="114"/><path d="M330 186 L341 114 L352 186Z"/>
+<rect x="398" y="226" width="96" height="74"/><rect x="108" y="232" width="72" height="68"/>
+</g>
+<g fill="#ffe7b0"><rect x="206" y="198" width="6" height="10"/><rect x="242" y="198" width="6" height="10"/><rect x="414" y="248" width="8" height="8"/><rect x="440" y="248" width="8" height="8"/><rect x="464" y="248" width="8" height="8"/><rect x="124" y="252" width="8" height="8"/><rect x="150" y="252" width="8" height="8"/></g>
+<circle cx="341" cy="212" r="7" fill="#f6efe2"/><path d="M341 212V207M341 212h4" stroke="#2f5a6b" stroke-width="1.5"/>
+<rect y="300" width="520" height="180" fill="url(#lake)"/>
+<g opacity=".45" fill="#2f5a6b"><rect x="198" y="300" width="26" height="70"/><rect x="234" y="300" width="26" height="70"/><rect x="330" y="300" width="22" height="80"/><rect x="58" y="300" width="30" height="60"/><rect x="398" y="300" width="96" height="40"/></g>
+<g stroke="#fff" stroke-width="2" opacity=".55"><path d="M30 390h90M170 410h130M330 396h100M60 440h150M300 450h170"/></g>
+<path d="M120 352 l40 0 l-6 10 l-30 0z" fill="#fff"/><path d="M138 352 v-26 l14 22z" fill="#fff"/>
+</svg>
+</div>
+</div></section>
+
+<section id="prices"><div class="wrap">
+<div class="sec-h"><h2 data-t="prH">What you pay with the card</h2><p data-t="prP">One flat under-30 price per kind of show, or half the top public price if that's lower. Public prices are typical ranges at each house.</p></div>
+<div class="cards" id="pcards"></div>
+<div class="member"><b data-t="memB">CHF 25 a year</b><span data-t="memT">For anyone aged 16 to 29 living or studying in Switzerland. Show photo ID with your ticket.</span><a class="btn" href="#whatson" style="margin-inline-start:auto" data-t="findShow">Find a show</a></div>
+</div></section>
+
+<section id="whatson" class="soft"><div class="wrap">
+<div class="sec-h"><h2 data-t="onH">What's on</h2><p data-t="onP">Sample programme to the end of March, to try the site. Real listings come next.</p></div>
+<div class="filters" id="filters">
+<button class="chip" data-r="7" aria-pressed="true" data-t="rWeek">This week</button><button class="chip" data-r="30" aria-pressed="false" data-t="rMonth">This month</button><button class="chip" data-r="365" aria-pressed="false" data-t="rSeason">Whole season</button>
+<select id="fk" aria-label="Kind of show"></select>
+<input id="fq" type="search" placeholder="Search a title or venue" aria-label="Search">
+</div>
+<div id="list"><p class="fine" data-t="loading">Loading the programme…</p></div>
+<button class="btn ghost more" id="more" hidden data-t="more">Show more days</button>
+</div></section>
+
+<section id="how"><div class="wrap">
+<div class="sec-h"><h2 data-t="howH">How it works</h2></div>
+<div class="steps">
+<div><div class="n">1</div><h3 data-t="s1h">Get the card</h3><p data-t="s1p">Sign up in the app with photo ID. CHF 25 for 12 months.</p></div>
+<div><div class="n">2</div><h3 data-t="s2h">Pick a show</h3><p data-t="s2p">Every show at partner houses, with the public price and your price side by side.</p></div>
+<div><div class="n">3</div><h3 data-t="s3h">Book and go</h3><p data-t="s3p">Pay in the app with TWINT or a card. Your ticket is a QR code. Bring your ID.</p></div>
+</div></div></section>
+
+<section id="venues" class="soft"><div class="wrap">
+<div class="sec-h"><h2 data-t="venH">Venues</h2><p data-t="venP">Houses we would invite first. None is a partner yet, so names only and no logos.</p></div>
+<div class="ven" id="ven"></div>
+</div></section>
+
+<section id="app"><div class="wrap teaser">
+<div><h2 data-t="appH">The app: <em>Tonight</em></h2>
+<p class="fine" style="font-size:17px;margin-top:12px;max-width:34em" data-t="appP">Open it and see tonight's last-minute seats as big cards you swipe through. Book in two taps, then show the QR code at the door.</p>
+<ul class="feat"><li data-t="f1">Tonight's seats first, then the rest of the week</li><li data-t="f2">Your tickets and member card offline</li><li data-t="f3">Public price and your price on every show</li></ul>
+<div class="store"><span data-t="storeA">App Store · coming soon</span><span data-t="storeG">Google Play · coming soon</span></div></div>
+<div class="ph" id="ph" aria-label="The Tonight app on a phone"><div class="isl"></div><div class="sc" id="phone"></div></div>
+</div></section>
+
+<footer><div class="wrap">
+<span class="logo">classicard<span>Zürich</span></span>
+<p data-t="foot">Concept prototype. Programme and prices are samples, not real listings, and no venue has signed up. The name is close to Berlin's ClassicCard brand, so check trademark rights before launch.</p>
+</div></footer>
+
+<dialog id="dlg"><div class="dlg" id="dlgb"></div></dialog>
+
+<script src="events.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+// All fixed text, in English and German (Swiss spelling: ss, no ß).
+const T={
+en:{note:"Concept prototype with a sample programme. No venue has signed up yet.",navPrices:"Prices",navOn:"What's on",navHow:"How it works",navVen:"Venues",navApp:"App",
+h1:"Zurich's stages for under-30s. <em>One card, flat prices.</em>",lead:"Opera, ballet, the Tonhalle, the Schauspielhaus and more. Show your card and pay one low price for good seats, booked up to the last minute.",
+thKind:"Kind of show",thPub:"Public price",thU:"Under 30",ctaOn:"See what's on",ctaCard:"Get the card · CHF 25",
+prH:"What you pay with the card",prP:"One flat under-30 price per kind of show, or half the top public price if that's lower. Public prices are typical ranges at each house.",
+memB:"CHF 25 a year",memT:"For anyone aged 16 to 29 living or studying in Switzerland. Show photo ID with your ticket.",findShow:"Find a show",
+onH:"What's on",onP:"Sample programme to the end of March, to try the site. Real listings come next.",rWeek:"This week",rMonth:"This month",rSeason:"Whole season",
+allKinds:"All kinds",kindLabel:"Kind of show",searchPh:"Search a title or venue",search:"Search",loading:"Loading the programme…",more:"Show more days",none:"No shows match. Try another kind or search.",
+howH:"How it works",s1h:"Get the card",s1p:"Sign up in the app with photo ID. CHF 25 for 12 months.",s2h:"Pick a show",s2p:"Every show at partner houses, with the public price and your price side by side.",s3h:"Book and go",s3p:"Pay in the app with TWINT or a card. Your ticket is a QR code. Bring your ID.",
+venH:"Venues",venP:"Houses we would invite first. None is a partner yet, so names only and no logos.",
+appH:"The app: <em>Tonight</em>",appP:"Open it and see tonight's last-minute seats as big cards you swipe through. Book in two taps, then show the QR code at the door.",
+f1:"Tonight's seats first, then the rest of the week",f2:"Your tickets and member card offline",f3:"Public price and your price on every show",storeA:"App Store · coming soon",storeG:"Google Play · coming soon",
+foot:"Concept prototype. Programme and prices are samples, not real listings, and no venue has signed up. The name is close to Berlin's ClassicCard brand, so check trademark rights before launch.",
+phone:"The Tonight app on a phone",nav:"Main",langG:"Language",
+Opera:"Opera",Ballet:"Ballet",Concert:"Concert",Theatre:"Theatre",Musical:"Musical",
+today:"Today",book:"Book",free:"Free",
+pcWas:(h,r)=>`Public at ${h}: ${r}`,pcSave:n=>`Save up to ${n}%`,
+dPub:x=>`Public price ${x}.`,pubFree:"free",dYou:p=>`Your price ${p}`,dLess:n=>`, ${n}% less than the top price`,ok30:"I'm under 30 and will bring photo ID",
+bookFor:p=>`Book for ${p} (demo)`,venueSite:"Venue website",close:"Close",tickFirst:"Tick the under-30 box first.",booked:"Booked (demo)",bookedP:"Best free seat, given at the door. No real ticket or payment.",
+tonightIn:"Tonight in Zürich",pUpTo:n=>`Public up to CHF ${n}`,pFree:"Public: free",tTonight:"Tonight",tTickets:"Tickets",tCard:"My card",
+loc:"en-GB",det:{}},
+de:{note:"Konzept-Prototyp mit Beispielprogramm. Noch ist kein Haus dabei.",navPrices:"Preise",navOn:"Spielplan",navHow:"So funktioniert's",navVen:"Häuser",navApp:"App",
+h1:"Zürichs Bühnen für alle unter 30. <em>Eine Karte, feste Preise.</em>",lead:"Oper, Ballett, Tonhalle, Schauspielhaus und mehr. Karte zeigen und einen tiefen Preis für gute Plätze zahlen, buchbar bis zur letzten Minute.",
+thKind:"Sparte",thPub:"Normalpreis",thU:"Unter 30",ctaOn:"Zum Spielplan",ctaCard:"Karte holen · CHF 25",
+prH:"Das zahlst du mit der Karte",prP:"Ein fester Preis unter 30 pro Sparte, oder die Hälfte des höchsten Normalpreises, wenn das günstiger ist. Die Normalpreise sind typische Spannen am jeweiligen Haus.",
+memB:"CHF 25 im Jahr",memT:"Für alle von 16 bis 29, die in der Schweiz wohnen oder studieren. Zeig beim Einlass einen Ausweis mit Foto.",findShow:"Vorstellung finden",
+onH:"Spielplan",onP:"Beispielprogramm bis Ende März, zum Ausprobieren. Echte Spielpläne folgen.",rWeek:"Diese Woche",rMonth:"Diesen Monat",rSeason:"Ganze Saison",
+allKinds:"Alle Sparten",kindLabel:"Sparte",searchPh:"Titel oder Haus suchen",search:"Suche",loading:"Programm wird geladen…",more:"Mehr Tage zeigen",none:"Keine passenden Vorstellungen. Versuch eine andere Sparte oder Suche.",
+howH:"So funktioniert's",s1h:"Karte holen",s1p:"In der App mit Ausweis registrieren. CHF 25 für 12 Monate.",s2h:"Vorstellung wählen",s2p:"Alle Vorstellungen der Partnerhäuser, mit Normalpreis und deinem Preis nebeneinander.",s3h:"Buchen und hingehen",s3p:"In der App mit TWINT oder Karte zahlen. Dein Ticket ist ein QR-Code. Ausweis nicht vergessen.",
+venH:"Häuser",venP:"Diese Häuser würden wir zuerst anfragen. Noch ist keines Partner, darum nur Namen und keine Logos.",
+appH:"Die App: <em>Heute Abend</em>",appP:"Öffnen und die Last-Minute-Plätze für heute Abend als grosse Karten durchwischen. In zwei Tipps buchen, dann den QR-Code am Eingang zeigen.",
+f1:"Zuerst die Plätze für heute Abend, dann der Rest der Woche",f2:"Tickets und Mitgliederkarte auch offline",f3:"Normalpreis und dein Preis bei jeder Vorstellung",storeA:"App Store · bald verfügbar",storeG:"Google Play · bald verfügbar",
+foot:"Konzept-Prototyp. Programm und Preise sind Beispiele, keine echten Spielpläne, und noch ist kein Haus dabei. Der Name ist nah an der Berliner Marke ClassicCard, darum vor dem Start die Markenrechte prüfen.",
+phone:"Die App «Heute Abend» auf einem Handy",nav:"Hauptmenü",langG:"Sprache",
+Opera:"Oper",Ballet:"Ballett",Concert:"Konzert",Theatre:"Theater",Musical:"Musical",
+today:"Heute",book:"Buchen",free:"Gratis",
+pcWas:(h,r)=>`Normalpreis ${h}: ${r}`,pcSave:n=>`Bis zu ${n}% günstiger`,
+dPub:x=>`Normalpreis ${x}.`,pubFree:"gratis",dYou:p=>`Dein Preis ${p}`,dLess:n=>`, ${n}% unter dem höchsten Preis`,ok30:"Ich bin unter 30 und bringe einen Ausweis mit Foto mit",
+bookFor:p=>`Für ${p} buchen (Demo)`,venueSite:"Website des Hauses",close:"Schliessen",tickFirst:"Bitte zuerst das Kästchen «unter 30» ankreuzen.",booked:"Gebucht (Demo)",bookedP:"Bester freier Platz, Zuteilung am Eingang. Kein echtes Ticket, keine Zahlung.",
+tonightIn:"Heute Abend in Zürich",pUpTo:n=>`Normal bis CHF ${n}`,pFree:"Normal: gratis",tTonight:"Heute",tTickets:"Tickets",tCard:"Meine Karte",
+loc:"de-CH",det:{"Lunchtime organ recital":"Orgelkonzert am Mittag","Comedy":"Komödie","Swiss cabaret":"Schweizer Kabarett","Touring musical":"Gastspiel-Musical","Contemporary dance":"Zeitgenössischer Tanz","Music theatre":"Musiktheater"}}};
+let L='en';
+try{L=localStorage.getItem('cz-lang')||((navigator.language||'').toLowerCase().startsWith('de')?'de':'en')}catch(_){}
+if(!T[L])L='en';
+const t=k=>T[L][k]??T.en[k];
+
+const V={opz:["Opernhaus Zürich","Falkenstrasse 1"],tho:["Tonhalle Zürich","Claridenstrasse 7"],zko:["Zürcher Kammerorchester","ZKO-Haus, Seefeldstrasse 305"],sph:["Schauspielhaus · Pfauen","Rämistrasse 34"],sbu:["Schauspielhaus · Schiffbau","Schiffbaustrasse 4"],nmk:["Theater Neumarkt","Neumarkt 5"],ber:["Bernhard Theater","Sechseläutenplatz"],hec:["Theater am Hechtplatz","Hechtplatz 7"],ges:["Gessnerallee","Gessnerallee 8"],rig:["Theater Rigiblick","Germaniastrasse 99"],t11:["Theater 11","Thurgauerstrasse 7, Oerlikon"]};
+const CAP={Opera:15,Ballet:15,Musical:12,Theatre:12,Concert:10};
+const u30=(k,hi)=>hi===0?0:Math.max(5,Math.min(CAP[k],Math.floor(hi/2)));
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const rows=Array.isArray(window.EVENTS)?window.EVENTS:[];
+const EV=rows.filter(r=>Array.isArray(r)&&r[7] in V&&r[5] in CAP).map((r,i)=>({id:i,dk:String(r[0]),d:pd(String(r[0])),tm:String(r[1]),t:String(r[2]),l:String(r[3]),k:r[5],url:/^https:\/\//.test(r[6])?r[6]:'',v:r[7],lo:+r[8],hi:+r[9],u:u30(r[5],+r[9])}));
+const now=new Date(),first=EV.length&&dkey(now)<EV[0].dk?EV[0].d:new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const todayK=dkey(first);
+const fmtD=d=>d.toLocaleDateString(t('loc'),{weekday:'long',day:'numeric',month:'long'});
+const wd=d=>d.toLocaleDateString(t('loc'),{weekday:'short'});
+const det=x=>t('det')[x]||x;
+const chf=n=>n===0?t('free'):'CHF '+n;
+const pct=e=>e.hi?Math.round((1-e.u/e.hi)*100):0;
+const kinds=[["Opera","Opernhaus Zürich",45,270],["Ballet","Ballett Zürich",35,190],["Concert","Tonhalle-Orchester",30,125],["Theatre","Schauspielhaus",25,95],["Musical","Theater 11",50,160]];
+
+const fixed=()=>{
+document.documentElement.lang=L;
+document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=t(e.dataset.t)});
+$('#fq').placeholder=t('searchPh');$('#fq').setAttribute('aria-label',t('search'));
+$('#fk').setAttribute('aria-label',t('kindLabel'));
+const kv=$('#fk').value;$('#fk').innerHTML=`<option value="">${t('allKinds')}</option>`+kinds.map(k=>`<option value="${k[0]}">${t(k[0])}</option>`).join('');$('#fk').value=kv;
+$('nav').setAttribute('aria-label',t('nav'));$('.lang').setAttribute('aria-label',t('langG'));$('#ph').setAttribute('aria-label',t('phone'));
+$('#l-en').setAttribute('aria-pressed',L==='en');$('#l-de').setAttribute('aria-pressed',L==='de');
+$('#hp').innerHTML=kinds.slice(0,4).map(k=>`<tr><th>${t(k[0])}</th><td>CHF ${k[2]}–${k[3]}</td><td class="u">${CAP[k[0]]}</td></tr>`).join('');
+$('#pcards').innerHTML=kinds.map(k=>`<div class="pc"><div class="k">${t(k[0])}</div><div class="big">CHF ${CAP[k[0]]}</div><div class="was">${t('pcWas')(k[1],`CHF ${k[2]}–${k[3]}`)}</div><span class="save">${t('pcSave')(Math.round((1-CAP[k[0]]/k[3])*100))}</span></div>`).join('');
+$('#ven').innerHTML=Object.values(V).map(v=>`<div><b>${esc(v[0])}</b><span>${esc(v[1])}</span></div>`).join('')};
+
+let range=7,shown=7;
+const draw=()=>{const k=$('#fk').value,q=$('#fq').value.trim().toLowerCase(),end=new Date(first);end.setDate(end.getDate()+range);
+const list=EV.filter(e=>e.d>=first&&e.d<end&&(!k||e.k===k)&&(!q||(e.t+' '+e.l+' '+det(e.l)+' '+V[e.v][0]).toLowerCase().includes(q)));
+const days=[...new Set(list.map(e=>e.dk))],vis=days.slice(0,shown);
+$('#list').innerHTML=vis.length?vis.map(dk=>{const es=list.filter(e=>e.dk===dk);return `<div class="day"><h3>${esc(fmtD(es[0].d))}${dk===todayK?`<small>${t('today')}</small>`:''}</h3>${es.map(e=>`<div class="row"><span class="tm">${esc(e.tm)}</span><div><div class="ti">${esc(e.t)}</div><div class="sub"><span class="tag">${t(e.k)}</span>${esc(det(e.l))} · ${esc(V[e.v][0])}</div></div><div class="pr">${e.hi?`<s>CHF ${e.lo}–${e.hi}</s>`:''}<b>${chf(e.u)}</b></div><button class="btn" data-b="${e.id}">${t('book')}</button></div>`).join('')}</div>`}).join(''):`<p class="fine" style="margin-top:20px">${t('none')}</p>`;
+$('#more').hidden=days.length<=shown};
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;range=+b.dataset.r;shown=7;document.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('#fk').addEventListener('change',()=>{shown=7;draw()});$('#fq').addEventListener('input',()=>{shown=7;draw()});
+$('#more').addEventListener('click',()=>{shown+=7;draw()});
+
+const qr=seed=>{let s=seed,h='';for(let i=0;i<81;i++){s=(s*9301+49297)%233280;const r=Math.floor(i/9),c=i%9,f=(r<3&&c<3)||(r<3&&c>5)||(r>5&&c<3);h+=`<i class="${f?((r===1&&c%6===1)||(r===7&&c===1)?'o':''):(s%3?'o':'')}"></i>`}return h};
+const book=id=>{const e=EV[id];$('#dlgb').innerHTML=`<h3>${esc(e.t)}</h3><p class="fine">${esc(fmtD(e.d))}, ${esc(e.tm)} · ${esc(V[e.v][0])}</p>
+<p style="margin-top:14px">${t('dPub')(e.hi?'CHF '+e.lo+'–'+e.hi:t('pubFree'))} <b>${t('dYou')(chf(e.u))}</b>${e.hi?t('dLess')(pct(e)):''}.</p>
+<label><input type="checkbox" id="ok30"> ${t('ok30')}</label>
+<div class="acts"><button class="btn" id="cf">${t('bookFor')(chf(e.u))}</button>${e.url?`<a class="btn ghost" href="${esc(e.url)}" target="_blank" rel="noopener">${t('venueSite')}</a>`:''}<button class="btn ghost" id="cx">${t('close')}</button></div><div id="tk"></div>`;
+$('#dlg').showModal();
+$('#cx').onclick=()=>$('#dlg').close();
+$('#cf').onclick=()=>{if(!$('#ok30').checked){$('#tk').innerHTML=`<p class="fine" style="margin-top:12px">${t('tickFirst')}</p>`;return}
+$('#tk').innerHTML=`<div class="tix"><div class="qr">${qr(id+7)}</div><div><b>${t('booked')}</b><div class="fine">${t('bookedP')}</div></div></div>`;$('#cf').disabled=true}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b)book(+b.dataset.b)});
+
+const grad=['#b0306a,#ff7a5c','#3b2a8f,#c2255c','#0f6c7a,#1d3b8f','#8f3b1d,#d48a1f','#2d6a3e,#0f6c7a'];
+const phone=()=>{const tn=EV.filter(e=>e.dk===todayK),wk=EV.filter(e=>e.d>first).slice(0,6);
+$('#phone').innerHTML=`<div class="sb"><span>19:41</span><span>5G</span></div><div class="pt"><small>${esc(first.toLocaleDateString(t('loc'),{weekday:'long',day:'numeric',month:'long'}))}</small><b>${t('tonightIn')}</b></div><div class="deck">${tn.map((e,i)=>`<div class="dc" style="background:linear-gradient(160deg,${grad[i%5]})"><span class="k">${t(e.k)} · ${esc(e.tm)}</span><div><h4>${esc(e.t)}</h4><div class="v">${esc(det(e.l))}<br>${esc(V[e.v][0])}</div></div><div class="p"><div><s>${e.hi?t('pUpTo')(e.hi):t('pFree')}</s><b>${chf(e.u)}</b></div><button data-b="${e.id}">${t('book')}</button></div></div>`).join('')}</div><div class="later">${wk.map(e=>`<div><span>${esc(wd(e.d))} ${esc(e.tm)} · ${esc(e.t)}</span><b>${chf(e.u)}</b></div>`).join('')}</div><div class="tabs"><span>${t('tTonight')}</span><span>${t('tTickets')}</span><span>${t('tCard')}</span></div>`};
+
+const apply=()=>{fixed();draw();phone()};
+const setL=l=>{L=l;try{localStorage.setItem('cz-lang',l)}catch(_){}apply()};
+$('#l-en').addEventListener('click',()=>setL('en'));$('#l-de').addEventListener('click',()=>setL('de'));
+apply();
+}
+</script>
+</body>
+</html>

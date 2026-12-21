@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "classicard Zürich",
+    "slug": "classicard-zuerich",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#121014",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#121014",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "classicard Zürich",
+      "themeColor": "#121014",
+      "backgroundColor": "#121014"
+    },
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}
